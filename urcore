@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terms & Conditions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .terms {
+      height: 150px;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+    button.enabled {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Terms & Conditions</h2>
+
+  <div class="terms">
+    <p>
+      Please read these terms and conditions carefully before using this website.
+      By checking the box below, you agree to comply with and be bound by these terms.
+    </p>
+    <p>
+      (Add your full terms here...)
+    </p>
+  </div>
+
+  <label>
+    <input type="checkbox" id="agreeCheckbox"> I agree to the Terms & Conditions
+  </label>
+
+  <br><br>
+
+  <button id="acceptBtn" disabled>Accept</button>
+</div>
+
+<script>
+  const checkbox = document.getElementById('agreeCheckbox');
+  const button = document.getElementById('acceptBtn');
+
+  checkbox.addEventListener('change', function() {
+    if (this.checked) {
+      button.disabled = false;
+      button.classList.add('enabled');
+    } else {
+      button.disabled = true;
+      button.classList.remove('enabled');
+    }
+  });
+
+  button.addEventListener('click', function() {
+    alert("You have accepted the Terms & Conditions!");
+  });
+</script>
+
+</body>
+</html>
